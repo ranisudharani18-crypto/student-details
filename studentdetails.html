@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marks Updation Query Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      background: #f4f7fb;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f3c88;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .notice {
+      background: #fff3cd;
+      border: 1px solid #ffe69c;
+      color: #7a5d00;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cfd8e3;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #1f3c88;
+      box-shadow: 0 0 0 3px rgba(31, 60, 136, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      background: #1f3c88;
+      color: white;
+    }
+
+    .reset-btn {
+      background: #e5e7eb;
+      color: #222;
+    }
+
+    .output {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #eef6ff;
+      border: 1px solid #c8ddff;
+      display: none;
+    }
+
+    .output h3 {
+      margin-bottom: 10px;
+      color: #1f3c88;
+    }
+
+    .output p {
+      margin: 6px 0;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Marks Updation Query Form</h1>
+    <p class="subtitle">Student form for raising marks correction or updation request</p>
+
+    <div class="notice">
+      This is a demo form for learning and practice. It does not send data to any real college or university portal.
+    </div>
+
+    <form id="marksForm">
+      <div>
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter your full name" required />
+      </div>
+
+      <div>
+        <label for="registerNo">Register Number</label>
+        <input type="text" id="registerNo" placeholder="Enter register number" required />
+      </div>
+
+      <div>
+        <label for="course">Course / Class</label>
+        <input type="text" id="course" placeholder="Example: B.Sc Computer Science" required />
+      </div>
+
+      <div>
+        <label for="semester">Semester</label>
+        <select id="semester" required>
+          <option value="">Select semester</option>
+          <option>Semester 1</option>
+          <option>Semester 2</option>
+          <option>Semester 3</option>
+          <option>Semester 4</option>
+          <option>Semester 5</option>
+          <option>Semester 6</option>
+          <option>Semester 7</option>
+          <option>Semester 8</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="subjectName">Subject Name</label>
+        <input type="text" id="subjectName" placeholder="Enter subject name" required />
+      </div>
+
+      <div>
+        <label for="subjectCode">Subject Code</label>
+        <input type="text" id="subjectCode" placeholder="Enter subject code" required />
+      </div>
+
+      <div>
+        <label for="examType">Exam Type</label>
+        <select id="examType" required>
+          <option value="">Select exam type</option>
+          <option>Internal Exam</option>
+          <option>Semester Exam</option>
+          <option>Practical Exam</option>
+          <option>Assignment</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="obtainedMarks">Current Marks Shown</label>
+        <input type="number" id="obtainedMarks" placeholder="Enter current marks" required />
+      </div>
+
+      <div>
+        <label for="expectedMarks">Expected / Correct Marks</label>
+        <input type="number" id="expectedMarks" placeholder="Enter expected marks" required />
+      </div>
+
+      <div>
+        <label for="examDate">Exam Date</label>
+        <input type="date" id="examDate" required />
+      </div>
+
+      <div class="full">
+        <label for="reason">Reason for Marks Updation Query</label>
+        <textarea id="reason" placeholder="Explain the issue clearly" required></textarea>
+      </div>
+
+      <div class="full">
+        <label for="proof">Supporting Proof Details</label>
+        <textarea id="proof" placeholder="Example: answer sheet copy, mark statement, faculty confirmation"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="submit-btn">Submit Query</button>
+        <button type="reset" class="reset-btn">Reset</button>
+      </div>
+    </form>
+
+    <div class="output" id="outputBox">
+      <h3>Submitted Query Details</h3>
+      <div id="outputData"></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("marksForm");
+    const outputBox = document.getElementById("outputBox");
+    const outputData = document.getElementById("outputData");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const registerNo = document.getElementById("registerNo").value.trim();
+      const course = document.getElementById("course").value.trim();
+      const semester = document.getElementById("semester").value;
+      const subjectName = document.getElementById("subjectName").value.trim();
+      const subjectCode = document.getElementById("subjectCode").value.trim();
+      const examType = document.getElementById("examType").value;
+      const obtainedMarks = document.getElementById("obtainedMarks").value.trim();
+      const expectedMarks = document.getElementById("expectedMarks").value.trim();
+      const examDate = document.getElementById("examDate").value;
+      const reason = document.getElementById("reason").value.trim();
+      const proof = document.getElementById("proof").value.trim();
+
+      if (Number(expectedMarks) < Number(obtainedMarks)) {
+        const confirmLower = confirm(
+          "Expected marks are lower than current shown marks. Do you still want to submit?"
+        );
+        if (!confirmLower) return;
+      }
+
+      const queryData = {
+        studentName,
+        registerNo,
+        course,
+        semester,
+        subjectName,
+        subjectCode,
+        examType,
+        obtainedMarks,
+        expectedMarks,
+        examDate,
+        reason,
+        proof
+      };
+
+      localStorage.setItem("marksUpdationQuery", JSON.stringify(queryData));
+
+      outputData.innerHTML = `
+        <p><strong>Student Name:</strong> ${studentName}</p>
+        <p><strong>Register Number:</strong> ${registerNo}</p>
+        <p><strong>Course / Class:</strong> ${course}</p>
+        <p><strong>Semester:</strong> ${semester}</p>
+        <p><strong>Subject Name:</strong> ${subjectName}</p>
+        <p><strong>Subject Code:</strong> ${subjectCode}</p>
+        <p><strong>Exam Type:</strong> ${examType}</p>
+        <p><strong>Current Marks Shown:</strong> ${obtainedMarks}</p>
+        <p><strong>Expected / Correct Marks:</strong> ${expectedMarks}</p>
+        <p><strong>Exam Date:</strong> ${examDate}</p>
+        <p><strong>Reason:</strong> ${reason}</p>
+        <p><strong>Supporting Proof:</strong> ${proof || "Not provided"}</p>
+        <p><strong>Status:</strong> Query saved in browser localStorage for demo use.</p>
+      `;
+
+      outputBox.style.display = "block";
+    });
+  </script>
+</body>
+</html>
